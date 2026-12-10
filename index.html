@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Ciência que se Vê — Mulheres Negras, Conhecimento e Tecnologia</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .wrap * {
+      min-width: 0;
+    }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .guiding-question {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .guiding-question-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .guiding-question p {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.15rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Key figures ruled row */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .columns>* {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns> :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      display: block;
+    }
+
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      display: block;
+    }
+
+    /* Section Headers */
+    .section-block {
+      padding-block: var(--space-2xl) var(--space-xl);
+    }
+
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Quick Timeline Jump Strip */
+    .timeline-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .timeline-jump-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-sm);
+    }
+
+    .jump-btn {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .jump-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding-block: var(--space-lg);
+    }
+
+    .steps {
+      padding: 12vh 0 24vh;
+    }
+
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+      padding-block: var(--space-md);
+    }
+
+    /* Sticky Dossier Frame (Left Column) */
+    .dossier-panel {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      background: var(--background);
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .axis-rail {
+      border-right: var(--rule-column);
+      padding-right: var(--space-sm);
+    }
+
+    .axis-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .portrait-stage {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .portrait-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+    }
+
+    .portrait-year {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+
+    .portrait-frame {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .portrait-plate {
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portrait-plate svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .portrait-credit {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .portrait-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .portrait-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .meta-table tr {
+      border-top: var(--rule-column);
+    }
+
+    .meta-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: 0.35rem 0.5rem 0.35rem 0;
+      width: 34%;
+      vertical-align: top;
+    }
+
+    .meta-table td {
+      padding: 0.35rem 0;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.35;
+    }
+
+    .concept-highlight {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .concept-highlight strong {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: block;
+    }
+
+    .concept-highlight span {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    /* Step Narrative Cards (Right Column) */
+    .step-article {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      opacity: 0.48;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .step.is-active .step-article {
+      opacity: 1;
+      transform: none;
+    }
+
+    .step-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-index {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .step-article h3 {
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    .step-facts {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    .step-facts li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-facts strong {
+      color: var(--on-surface);
+    }
+
+    /* Act II: Epistemic Racism & Data Evidence */
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chart-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    .chart-box h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .chart-standfirst {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-svg-wrap {
+      min-height: 250px;
+      width: 100%;
+    }
+
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    .aside-dossier {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      padding: var(--space-lg);
+    }
+
+    .aside-dossier h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .aside-dossier p {
+      font-size: 0.98rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .aside-dossier p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Filterable Matrix Table */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: 0.75rem 0.75rem 0.75rem 0;
+      border-bottom: var(--rule-ink);
+    }
+
+    .broadsheet-table tbody tr {
+      border-bottom: var(--rule-column);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .broadsheet-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .broadsheet-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+
+    .broadsheet-table td {
+      padding: 0.75rem 0.75rem 0.75rem 0;
+      vertical-align: top;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+      padding-right: 0 !important;
+    }
+
+    .row-action-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .row-action-btn:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* Act III: Technology, Multilingualism & AI Audit */
+    .tech-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .lab-panel {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .broadsheet-select {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.55rem 2rem 0.55rem 0.75rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .broadsheet-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .lang-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .lang-output-card {
+      background: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .lang-output-card .meta-line {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .code-dict {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .guarani-note {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Critical AI / Epistemic Audit Cards */
+    .audit-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .audit-item {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .audit-claim {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .audit-prompt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .audit-verdict {
+      margin-top: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .audit-verdict.is-open {
+      display: block;
+    }
+
+    .audit-verdict strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Footer */
+    .broadsheet-footer {
+      border-top: var(--rule-masthead);
+      padding-block: var(--space-xl) var(--space-2xl);
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+    }
+
+    .broadsheet-footer p,
+    .broadsheet-footer li {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .broadsheet-footer ul {
+      padding-left: 1.15rem;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+
+      .scrolly-graphic {
+        position: relative;
+        top: auto;
+        min-height: auto;
+      }
+
+      .steps {
+        padding: var(--space-md) 0;
+      }
+
+      .step {
+        min-height: auto;
+        padding-block: var(--space-lg);
+      }
+
+      .step-article {
+        opacity: 1;
+        transform: none;
+      }
+
+      .two-col-editorial,
+      .tech-lab-grid,
+      .broadsheet-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 var(--space-md);
+      }
+
+      .columns {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+
+      .columns>* {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0 0;
+      }
+
+      .columns> :nth-child(1),
+      .columns> :nth-child(2) {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .axis-rail {
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+
+      .portrait-frame {
+        grid-template-columns: 1fr;
+      }
+
+      .control-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .masthead-nav a.nav-registros {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--primary);
+    }
+
+    .masthead-nav a.nav-registros:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="masthead-line">
+      <span>Ciência que se Vê · Mulheres, Conhecimento e Tecnologia · Escola Estadual Rita Angelina</span>
+      <nav class="masthead-nav" aria-label="Seções do dossiê">
+        <a href="#linha-do-tempo">Linha do Tempo</a>
+        <a href="#racismo-epistemico">Racismo Epistêmico</a>
+        <a href="#matriz-comparativa">Quadro Comparativo</a>
+        <a href="#multilinguismo-ia">IA e Multilinguismo</a>
+        <a href="registros.html" class="nav-registros">Registros do Projeto</a>
+      </nav>
+    </div>
+
+    <header class="masthead">
+      <span class="kicker">Dossiê Histórico e Tecnológico · Relações Étnico-Raciais &amp; Ensino Médio</span>
+      <h1>Seis trajetórias negras que reescrevem a ciência brasileira</h1>
+      <p class="standfirst">
+        Da filosofia da Amefricanidade ao sequenciamento do genoma do SARS-CoV-2 em 48 horas, a história de Lélia
+        Gonzalez, Beatriz Nascimento, Sueli Carneiro, Sônia Guimarães, Joana D'Arc Félix de Souza e Jaqueline Goes de
+        Jesus expõe o racismo epistêmico e mostra como universidade, ações afirmativas e tecnologia ampliam quem produz
+        conhecimento.
+      </p>
+
+      <div class="guiding-question">
+        <span class="guiding-question-label">Questão Norteadora do Projeto</span>
+        <p>“Como evoluiu a participação das mulheres na ciência ao longo dos anos e por que mulheres negras e indígenas
+          ainda enfrentam processos de invisibilização?”</p>
+      </div>
+
+      <div class="columns" aria-label="Indicadores principais do dossiê">
+        <div>
+          <span class="fig-label">Pesquisadoras mapeadas</span>
+          <span class="fig-value">6 cientistas</span>
+          <span class="fig-delta">Humanas, Exatas &amp; Biológicas</span>
+        </div>
+        <div>
+          <span class="fig-label">Arco histórico</span>
+          <span class="fig-value">1935–2026</span>
+          <span class="fig-delta">91 anos de produção contínua</span>
+        </div>
+        <div>
+          <span class="fig-label">Mulheres negras na ciência</span>
+          <span class="fig-value">26%</span>
+          <span class="fig-delta">das pesquisadoras no Brasil (CNPq, 2015)</span>
+        </div>
+        <div>
+          <span class="fig-label">Circulação multilíngue</span>
+          <span class="fig-value">4 línguas</span>
+          <span class="fig-delta">Português, Inglês, Espanhol &amp; Guarani</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ATO I: LINHA DO TEMPO INTERATIVA (STICKY SCROLLYTELLING) -->
+    <section id="linha-do-tempo" class="section-block" aria-labelledby="titulo-timeline">
+      <div class="section-open">
+        <span class="section-label">Ato I · 1935 ao Presente</span>
+        <h2 id="titulo-timeline">Da Favela do Pinto e dos quilombos às bancadas de física e genômica</h2>
+        <p>Role pelos seis capítulos cronológicos abaixo ou selecione diretamente uma cientista na barra de acesso
+          rápido. O painel fixo à esquerda acompanha a evolução temporal no eixo 1935–2026, o registro iconográfico e o
+          marco teórico ou experimental de cada pesquisadora.</p>
+      </div>
+
+      <div class="timeline-jump-bar" role="navigation" aria-label="Seleção direta na linha do tempo">
+        <span class="timeline-jump-title">Ir para:</span>
+        <button type="button" class="jump-btn is-active" data-jump="0" onclick="jumpToScientist(0)">1935 · Lélia
+          Gonzalez</button>
+        <button type="button" class="jump-btn" data-jump="1" onclick="jumpToScientist(1)">1942 · Beatriz
+          Nascimento</button>
+        <button type="button" class="jump-btn" data-jump="2" onclick="jumpToScientist(2)">1950 · Sueli Carneiro</button>
+        <button type="button" class="jump-btn" data-jump="3" onclick="jumpToScientist(3)">1956 · Sônia
+          Guimarães</button>
+        <button type="button" class="jump-btn" data-jump="4" onclick="jumpToScientist(4)">1963 · Joana D'Arc
+          Félix</button>
+        <button type="button" class="jump-btn" data-jump="5" onclick="jumpToScientist(5)">1989 · Jaqueline Goes</button>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-live="polite">
+          <div class="dossier-panel" id="graphic-panel">
+            <div class="dossier-grid">
+              <div class="axis-rail">
+                <svg id="timeline-axis-svg" class="axis-svg" viewBox="0 0 88 430" aria-hidden="true"></svg>
+              </div>
+              <div class="portrait-stage">
+                <div class="portrait-header">
+                  <span class="tag" id="panel-area-tag">Antropologia &amp; Filosofia</span>
+                  <span class="portrait-year" id="panel-year">1935–1994</span>
+                </div>
+                <div class="portrait-frame">
+                  <div class="portrait-plate">
+                    <div id="portrait-svg-slot" aria-hidden="true"></div>
+                    <div class="portrait-credit" id="panel-photo-credit"></div>
+                  </div>
+                  <div class="portrait-meta">
+                    <div>
+                      <h3 class="portrait-name" id="panel-name">Prof.ª Lélia Gonzalez</h3>
+                      <table class="meta-table">
+                        <tbody>
+                          <tr>
+                            <th scope="row">Origem</th>
+                            <td id="panel-origin"></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Formação</th>
+                            <td id="panel-education"></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Destaque</th>
+                            <td id="panel-highlight"></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="concept-highlight">
+                      <strong id="panel-concept-label">Conceito-Chave</strong>
+                      <span id="panel-concept-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- ATO II: RACISMO EPISTÊMICO E DADOS -->
+    <section id="racismo-epistemico" class="section-block" aria-labelledby="titulo-epistemico">
+      <div class="section-open">
+        <span class="section-label">Ato II · Evidências e Conceitos</span>
+        <h2 id="titulo-epistemico">Por que o apagamento não é acaso: dados e racismo epistêmico</h2>
+        <p>A história da ciência no Brasil não é formada apenas por descobertas em laboratórios, mas também por disputas
+          de reconhecimento, financiamento e acesso ao ensino superior. Os números do CNPq e a elaboração teórica de
+          Sueli Carneiro, Lélia Gonzalez e Beatriz Nascimento ajudam a explicar essa engrenagem.</p>
+      </div>
+
+      <div class="two-col-editorial">
+        <div class="chart-box">
+          <h3>Disparidade de gênero e raça na pesquisa brasileira</h3>
+          <p class="chart-standfirst">Pesquisadores atuantes em tecnologia, engenharia e ciências exatas e participação
+            de mulheres negras no quadro nacional de pesquisadoras.</p>
+          <div class="chart-svg-wrap">
+            <svg id="cnpq-chart-svg" viewBox="0 0 560 270" width="100%"
+              aria-label="Gráfico de barras comparando quase 23 mil homens contra 12 mil mulheres em exatas, engenharia e tecnologia, e indicando que mulheres negras representam 26% das pesquisadoras no Brasil segundo o CNPq 2015"></svg>
+          </div>
+          <p class="chart-source">Fonte: Dados do Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq,
+            2015), citados na biografia pública de Sônia Guimarães.</p>
+        </div>
+
+        <aside class="aside-dossier">
+          <span class="section-label">Conceito Estruturante</span>
+          <h3>O que é Racismo Epistêmico?</h3>
+          <p>Formulado pela filósofa <strong>Sueli Carneiro</strong> em sua tese de doutorado na USP (2005), o racismo
+            epistêmico designa o processo histórico pelo qual a sociedade e as instituições acadêmicas desvalorizam,
+            silenciam ou deslegitimam os conhecimentos produzidos por populações africanas, afro-brasileiras e
+            indígenas.</p>
+          <p>Esse mecanismo se articula ao <em>dispositivo de racialidade</em>: ao tratar o sujeito branco europeu como
+            portador universal da razão, a ciência tradicional empurra pesquisadoras negras para a margem ou apaga sua
+            autoria — fenômeno também denunciado por <strong>Beatriz Nascimento</strong> na historiografia e por
+            <strong>Jaqueline Goes</strong> na medicina contemporânea.</p>
+          <p>O acesso ampliado à universidade pública e as <strong>Leis de Cotas</strong> — impulsionadas pelas
+            pesquisas de Sueli Carneiro — rompem esse ciclo ao garantir permanência e pluralidade epistêmica.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUADRO COMPARATIVO FILTRÁVEL -->
+    <section id="matriz-comparativa" class="section-block" aria-labelledby="titulo-matriz">
+      <div class="section-open">
+        <span class="section-label">Síntese Histórica</span>
+        <h2 id="titulo-matriz">Mapa comparativo de áreas, conceitos e acervos</h2>
+        <p>Filtre por grande área do conhecimento para comparar formações, marcos históricos e fontes iconográficas, ou
+          clique em qualquer linha para abrir o perfil completo na Linha do Tempo.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filtrar cientistas por área do conhecimento">
+        <button type="button" class="btn-secondary" data-filter="all" aria-pressed="true"
+          onclick="filterMatrix('all', this)">Todas as cientistas (6)</button>
+        <button type="button" class="btn-secondary" data-filter="humanas" aria-pressed="false"
+          onclick="filterMatrix('humanas', this)">Humanas &amp; Sociais (3)</button>
+        <button type="button" class="btn-secondary" data-filter="exatas" aria-pressed="false"
+          onclick="filterMatrix('exatas', this)">Exatas, Química &amp; Biológicas (3)</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th scope="col">Cientista</th>
+              <th scope="col">Período</th>
+              <th scope="col">Área Científica</th>
+              <th scope="col">Contribuição Central</th>
+              <th scope="col">Acervo Fotográfico</th>
+              <th scope="col" class="num-col">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ATO III: TECNOLOGIA, MULTILINGUISMO E AUDITORIA DA IA -->
+    <section id="multilinguismo-ia" class="section-block" aria-labelledby="titulo-lab">
+      <div class="section-open">
+        <span class="section-label">Ato III · Laboratório de Línguas &amp; Técnico em Inteligência Artificial</span>
+        <h2 id="titulo-lab">Tecnologia, dados estruturados e multilinguismo como ferramentas antirracistas</h2>
+        <p>No projeto <em>Ciência que se Vê</em>, programar e traduzir fazem parte da mesma investigação: estruturar
+          metadados históricos evita apagamentos em sistemas digitais, enquanto o trabalho multilíngue (Português,
+          Inglês, Espanhol e Guarani) amplia a circulação do conhecimento científico.</p>
+      </div>
+
+      <div class="tech-lab-grid">
+        <!-- Módulo 1: Inspetor de Metadados & Multilinguismo -->
+        <div class="lab-panel">
+          <span class="tag">Atividade 3.2 · Modelagem de Dados</span>
+          <h3>Inspetor Multilíngue e Dicionário de Dados</h3>
+          <p>Selecione uma cientista e alterne o idioma da síntese de divulgação científica. Abaixo, observe o objeto de
+            dados padronizado utilizado na interface da Linha do Tempo.</p>
+
+          <div class="control-group">
+            <div class="field-block">
+              <label class="field-label" for="scientist-select">Cientista selecionada</label>
+              <select id="scientist-select" class="broadsheet-select" onchange="updateTechLab()">
+                <option value="0">1. Prof.ª Lélia Gonzalez (1935–1994)</option>
+                <option value="1">2. Dra. Beatriz Nascimento (1942–1995)</option>
+                <option value="2">3. Dra. Sueli Carneiro (1950–presente)</option>
+                <option value="3">4. Dra. Sônia Guimarães (1956–presente)</option>
+                <option value="4">5. Dra. Joana D'Arc Félix de Souza (1963–presente)</option>
+                <option value="5">6. Dra. Jaqueline Goes de Jesus (1989–presente)</option>
+              </select>
+            </div>
+            <div class="lang-tabs" role="group" aria-label="Idioma da síntese">
+              <button type="button" class="btn-secondary" data-lang="pt" aria-pressed="true"
+                onclick="setLabLang('pt', this)">Português</button>
+              <button type="button" class="btn-secondary" data-lang="en" aria-pressed="false"
+                onclick="setLabLang('en', this)">English</button>
+              <button type="button" class="btn-secondary" data-lang="es" aria-pressed="false"
+                onclick="setLabLang('es', this)">Español</button>
+            </div>
+          </div>
+
+          <div class="lang-output-card" id="lang-output">
+            <span class="meta-line" id="lab-lang-badge">Síntese em Português</span>
+            <p id="lab-summary-text" style="margin-bottom: 0;"></p>
+          </div>
+
+          <span class="field-label" style="display:block; margin-bottom: var(--space-xs);">Registro estruturado para a
+            Linha do Tempo (JSON)</span>
+          <pre class="code-dict" id="lab-json-code"></pre>
+
+          <p class="guarani-note">
+            <strong>Eixo Guarani &amp; Mato Grosso do Sul (Leis 10.639/03 e 11.645/08):</strong> No Laboratório de
+            Línguas da Escola Estadual Rita Angelina, o multilinguismo inclui a valorização da língua Guarani em diálogo
+            com as epistemologias negras e indígenas — aproximando o conceito de <em>Amefricanidade</em> (Lélia
+            Gonzalez) e de <em>Quilombo</em> como território de vida coletiva (Beatriz Nascimento) das discussões sobre
+            território, língua e saber científico local.
+          </p>
+        </div>
+
+        <!-- Módulo 2: Auditoria Crítica de Vieses Algorítmicos -->
+        <div class="lab-panel">
+          <span class="tag">Auditoria Crítica de IA</span>
+          <h3>Checagem de vieses e apagamentos históricos</h3>
+          <p>Ferramentas automatizadas frequentemente reproduzem lacunas dos acervos tradicionais. Teste três afirmações
+            recorrentes e confronte-as com as fontes bibliográficas confiáveis levantadas pelo projeto.</p>
+
+          <div class="audit-list" id="audit-list">
+            <div class="audit-item">
+              <div class="audit-prompt-row">
+                <div class="audit-claim">Afirmação 1: “Quilombos foram apenas refúgios isolados de fuga durante a
+                  escravidão.”</div>
+                <button type="button" class="btn-secondary" aria-expanded="false" onclick="toggleAudit(0, this)">Auditar
+                  com fontes</button>
+              </div>
+              <div class="audit-verdict" id="audit-verdict-0">
+                <strong>Retificação histórica — Beatriz Nascimento</strong>
+                No ensaio <em>“Quilombos: mudança social e conservantismo?”</em> e no filme <em>Ôrí</em> (1989), a
+                historiadora demonstra que o quilombo não pode ser reduzido à fuga: constituiu-se como sistema social e
+                político alternativo de união coletiva, mantendo um <em>continuum</em> histórico até as comunidades e
+                favelas contemporâneas.
+              </div>
+            </div>
+
+            <div class="audit-item">
+              <div class="audit-prompt-row">
+                <div class="audit-claim">Afirmação 2: “Dispositivos médicos e pesquisas genômicas são neutros em relação
+                  a raça e gênero.”</div>
+                <button type="button" class="btn-secondary" aria-expanded="false" onclick="toggleAudit(1, this)">Auditar
+                  com fontes</button>
+              </div>
+              <div class="audit-verdict" id="audit-verdict-1">
+                <strong>Retificação científica — Jaqueline Goes de Jesus</strong>
+                Em palestra na Unicamp (2022), a biomédica demonstrou como a ausência de diversidade e de recortes
+                raciais na ciência provoca falhas técnicas concretas em dispositivos médicos e estudos epidemiológicos —
+                defendendo maior presença de mulheres, pessoas negras, indígenas e pessoas trans na pós-graduação.
+              </div>
+            </div>
+
+            <div class="audit-item">
+              <div class="audit-prompt-row">
+                <div class="audit-claim">Afirmação 3: “O português brasileiro e o pensamento latino-americano têm matriz
+                  exclusivamente europeia.”</div>
+                <button type="button" class="btn-secondary" aria-expanded="false" onclick="toggleAudit(2, this)">Auditar
+                  com fontes</button>
+              </div>
+              <div class="audit-verdict" id="audit-verdict-2">
+                <strong>Retificação teórica — Lélia Gonzalez &amp; Sueli Carneiro</strong>
+                Lélia Gonzalez formulou o conceito de <em>Pretoguês</em> para provar a marca estrutural das línguas
+                africanas no português falado no Brasil, e propôs a categoria de <em>Amefricanidade</em> integrando
+                matrizes negras e indígenas. Já Sueli Carneiro explicou como o <em>racismo epistêmico</em> apaga essas
+                raízes para preservar a hegemonia eurocêntrica.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="broadsheet-footer">
+      <div>
+        <span class="section-label">Projeto Pedagógico e Créditos</span>
+        <h3>Ciência que se Vê: Mulheres, Conhecimento e Tecnologia</h3>
+        <p>Produção educativa interdisciplinar concebida em diálogo com o projeto da Escola Estadual Rita Angelina (2º e
+          3º anos do Ensino Médio e Curso Técnico em Inteligência Artificial), articulando Laboratório de Línguas
+          (Prof.ª Ana Luiza) e Robótica/Programação (Prof.ª Simone Marques), em consonância com a BNCC, o Currículo de
+          Referência de Mato Grosso do Sul e as Leis 10.639/03 e 11.645/08.</p>
+        <p><em>“Quando tornamos visíveis as mulheres que produziram conhecimento, ampliamos também o número de pessoas
+            que conseguem imaginar a si mesmas fazendo ciência.”</em></p>
+      </div>
+      <div>
+        <span class="section-label">Fontes e Acervos Consultados</span>
+        <ul>
+          <li>Portal Ancestralidades (Itaú Cultural / Fundação Tide Setubal) — Biografia e acervo de Lélia Gonzalez.
+          </li>
+          <li>Wikipédia em Português — Verbetes biográficos de Beatriz Nascimento, Sônia Guimarães e Jaqueline Goes de
+            Jesus.</li>
+          <li>Wikimedia Commons / Assembleia Legislativa do Estado de São Paulo (ALESP) — Registro fotográfico de Joana
+            D'Arc Félix de Souza (2018).</li>
+          <li>Acervo Casa Sueli Carneiro / Geledés Instituto da Mulher Negra — Biografia, Linha do Tempo e memória
+            institucional.</li>
+          <li>Documentos do Projeto: <em>Projeto Ciência que se Vê (2026)</em>, <em>Caderno de Investigação e Produção
+              Tecnológica</em> e <em>Guia Super-Cientistas Negras Brasileiras</em>.</li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SCIENTISTS = [
+      {
+        id: `lelia-gonzalez`,
+        name: `Prof.ª Lélia Gonzalez`,
+        shortName: `Lélia Gonzalez`,
+        birthYear: 1935,
+        years: `1935–1994`,
+        datesFull: `01/02/1935 – 10/06/1994`,
+        origin: `Belo Horizonte, MG (infância na Favela do Pinto, RJ)`,
+        education: `Colégio Pedro II; Bacharel em História e Geografia (UEG, 1958) e Filosofia (UEG/UERJ, 1962); docência na UERJ e PUC-Rio`,
+        areaTag: `Antropologia & Filosofia`,
+        category: `humanas`,
+        highlight: `Cofundadora do Movimento Negro Unificado (MNU) e do Coletivo Nzinga (1983); referência mundial no feminismo afro-latino-americano`,
+        conceptLabel: `Amefricanidade & Pretoguês`,
+        conceptText: `Criou os conceitos de “Amefricanidade” (para integrar as experiências negra e indígena nas Américas) e “Pretoguês” (evidenciando a influência africana no português do Brasil), além de analisar o “racismo por denegação”.`,
+        photoCredit: `Retrato editorial inspirado no arquivo de família — Portal Ancestralidades (Itaú Cultural / Fundação Tide Setubal).`,
+        quote: `Articulou raça, classe e gênero de modo interseccional décadas antes de o termo se popularizar, conectando a luta contra a ditadura militar, o Apartheid na África do Sul e as escolas de samba.`,
+        narrative: `Filha do ferroviário Accacio Serafim d'Almeida e de dona Orcinda Serafim d'Almeida (de origem indígena e ama-de-leite), Lélia mudou-se em 1942 para a Favela do Pinto, no Rio de Janeiro, com apoio do irmão Jaime de Almeida, jogador do Flamengo. Trabalhou cedo como babá e cursou o prestigiado Colégio Pedro II. Tornou-se professora universitária vigiada pelo DOPS durante o regime militar, colaborou com a Escola de Samba Quilombo (ao lado de mestre Candeia) e com o filme “Quilombo” (1984), e dialogou no Caribe com Aimé Césaire.`,
+        facts: [
+          `<strong>Obras seminais:</strong> “Racismo e sexismo na cultura brasileira” (1983), “Por um feminismo Afro-latino-Americano” (1988) e “A categoria político-cultural da Amefricanidade” (1988).`,
+          `<strong>Livros coorganizados:</strong> “Lugar de Negro” (1982), “O Lugar da Mulher” e “Festas Populares no Brasil” (1987, premiado na Alemanha).`,
+          `<strong>Influências intelectuais:</strong> Frantz Fanon, Albert Memmi, W.E.B. Du Bois, Abdias do Nascimento, Guerreiro Ramos, Simone de Beauvoir, Alice Walker, Freud e Lacan.`
+        ],
+        summaries: {
+          pt: `Filósofa e antropóloga brasileira (1935–1994). Cofundou o MNU e o coletivo Nzinga, formulou os conceitos de Amefricanidade e Pretoguês e uniu crítica anticolonial, psicanálise e feminismo negro.`,
+          en: `Brazilian philosopher and anthropologist (1935–1994). Co-founder of the Unified Black Movement (MNU) and Nzinga, she coined “Amefricanidade” and “Pretoguês”, uniting anticolonial theory and Black feminism.`,
+          es: `Filósofa y antropóloga brasileña (1935–1994). Cofundadora del MNU y del colectivo Nzinga, formuló los conceptos de Amefricanidad y Pretogués, articulando teoría anticolonial y feminismo negro.`
+        },
+        jsonRecord: {
+          id: `lelia-gonzalez`,
+          nome: `Lélia Gonzalez`,
+          periodo: `1935–1994`,
+          origem: `Belo Horizonte, MG`,
+          area: `Antropologia, Filosofia e Linguística`,
+          conceitos_chave: [`Amefricanidade`, `Pretoguês`, `Racismo por denegação`],
+          marco_institucional: `UERJ / PUC-Rio / MNU (1978) / Nzinga (1983)`
+        }
+      },
+      {
+        id: `beatriz-nascimento`,
+        name: `Dra. Beatriz Nascimento`,
+        shortName: `Beatriz Nascimento`,
+        birthYear: 1942,
+        years: `1942–1995`,
+        datesFull: `12/07/1942 – 28/01/1995`,
+        origin: `Aracaju, SE (migrou em 1949 para Cordovil, RJ)`,
+        education: `História pela UFRJ (1968–1971); estágio no Arquivo Nacional; pós-graduação na UFF (1978–1981); mestrado em Comunicação Social (UFRJ)`,
+        areaTag: `História & Estudos de Quilombos`,
+        category: `humanas`,
+        highlight: `Inscrita no Livro dos Heróis e Heroínas da Pátria (Lei 14.712/2023); narradora e protagonista do documentário “Ôrí” (1989)`,
+        conceptLabel: `Quilombo como Continuum Histórico`,
+        conceptText: `Demonstrou que o quilombo não se reduz à fuga da escravidão: é um sistema social e político alternativo de autonomia negra que se transforma e sobrevive nas comunidades e favelas atuais.`,
+        photoCredit: `Retrato editorial inspirado em fotografia de Raquel Gerber (Brasília, 1988) — Acervo ÔRÍ.`,
+        quote: `“É preciso saber de onde se vem para saber onde se vai.” — Frase destacada por sua filha, Bethânia Nascimento Freitas Gomes.`,
+        narrative: `Filha da dona de casa Rubina Pereira do Nascimento e do pedreiro Francisco Xavier do Nascimento, Beatriz chegou ao Rio de Janeiro aos sete anos em uma viagem de barco partindo de Salvador. Como historiadora formada pela UFRJ e professora da rede estadual em Copacabana, contestou o modo como a universidade retratava pessoas negras apenas como mão de obra escravizada, sem agência histórica. Ajudou a fundar o Grupo de Trabalho André Rebouças (UFF, 1974) e o Instituto de Pesquisa das Culturas Negras (1975), e viajou a Angola para pesquisar antigos quilombos africanos.`,
+        facts: [
+          `<strong>Cinema e corporeidade:</strong> No documentário “Ôrí” (1989), dirigido por Raquel Gerber, documentou os movimentos negros brasileiros entre 1977 e 1988.`,
+          `<strong>Crítica e ensaios:</strong> Analisou o racismo na mídia e o sofrimento psíquico em textos como “Meu negro interno” e “Kilombo e memória comunitária” (1982).`,
+          `<strong>Reconhecimento nacional:</strong> Eleita Mulher do Ano (1986) pelo CNDM e consagrada Heroína da Pátria em 2023.`
+        ],
+        summaries: {
+          pt: `Historiadora, poeta e roteirista (1942–1995). Redefiniu o conceito de Quilombo como organização social contínua de liberdade e protagonizou o filme-ensaio “Ôrí” (1989).`,
+          en: `Historian, poet, and screenwriter (1942–1995). She redefined “Quilombo” as a continuous social system of Black autonomy and starred as narrator in the landmark documentary “Ôrí” (1989).`,
+          es: `Historiadora, poeta y guionista (1942–1995). Redefinió el concepto de Quilombo como sistema social continuo de libertad y protagonizó el documental “Ôrí” (1989).`
+        },
+        jsonRecord: {
+          id: `beatriz-nascimento`,
+          nome: `Maria Beatriz do Nascimento`,
+          periodo: `1942–1995`,
+          origem: `Aracaju, SE`,
+          area: `Historiografia e Estudos Étnico-Raciais`,
+          conceitos_chave: [`Quilombo como sistema alternativo`, `Continuum histórico`, `Ôrí`],
+          marco_institucional: `UFRJ / GT André Rebouças (UFF, 1974) / Lei 14.712/2023`
+        }
+      },
+      {
+        id: `sueli-carneiro`,
+        name: `Dra. Sueli Carneiro`,
+        shortName: `Sueli Carneiro`,
+        birthYear: 1950,
+        years: `1950–presente`,
+        datesFull: `23/06/1950 – presente`,
+        origin: `São Paulo, SP`,
+        education: `Graduada em Filosofia (USP, ingresso em 1972) e Doutora em Filosofia da Educação pela USP (2005)`,
+        areaTag: `Filosofia Política & Epistemologia`,
+        category: `humanas`,
+        highlight: `Cofundadora do Geledés – Instituto da Mulher Negra (1988); 1ª mulher negra Doutora Honoris Causa pela UnB (2022)`,
+        conceptLabel: `Racismo Epistêmico & Dispositivo de Racialidade`,
+        conceptText: `Formulou o conceito de racismo epistêmico para explicar a desvalorização sistemática de saberes negros e indígenas na academia; seus estudos sustentaram as Leis de Cotas no Brasil.`,
+        photoCredit: `Retrato editorial em referência à fotobiografia do Acervo Casa Sueli Carneiro / Geledés.`,
+        quote: `“Não devo nada à universidade, quem me formou foi o movimento negro!” — Sueli Carneiro, sobre sua trajetória entre a militância e a USP.`,
+        narrative: `A mais velha de sete irmãos, Sueli descobriu cedo a força da palavra escrita lendo “Capitães da Areia”. Em 1972, ingressou por concurso na Secretaria da Fazenda de São Paulo — no setor de microfilmagem composto por mulheres negras — e entrou no curso de Filosofia da USP. Iniciada no candomblé em 1987 (filha de Ogum e ekedi de Iansã), coordenou o Programa Mulher Negra no Conselho Nacional dos Direitos da Mulher e organizou o Tribunal Winnie Mandela (1988), ano em que cofundou o Geledés para enfrentar simultaneamente o racismo e o sexismo.`,
+        facts: [
+          `<strong>Projetos de impacto:</strong> À frente do Geledés, estruturou iniciativas como SOS Racismo, Projeto Rappers, Geração XXI e o Portal Geledés.`,
+          `<strong>Produção intelectual:</strong> Publicou 151 artigos no Correio Braziliense e o livro “Dispositivo de racialidade: a construção do outro como não ser como fundamento do ser” (Zahar, 2022).`,
+          `<strong>Honrarias recentes:</strong> Prêmio Bertha Lutz (2003), Vladimir Herzog (2020), Troféu Esperança Garcia (2022) e Personalidade Literária do Prêmio Jabuti (2022).`
+        ],
+        summaries: {
+          pt: `Filósofa e ativista (1950–presente). Cofundou o Instituto Geledés (1988), conceituou o racismo epistêmico em sua tese na USP e forneceu base teórica decisiva para as Leis de Cotas.`,
+          en: `Philosopher and activist (1950–present). Co-founder of Geledés Black Women's Institute (1988), she theorized epistemic racism at USP and laid key philosophical foundations for Brazil's affirmative action quotas.`,
+          es: `Filósofa y activista (1950–presente). Cofundadora del Instituto Geledés (1988), conceptualizó el racismo epistémico en la USP y aportó bases fundamentales para las Leyes de Cuotas en Brasil.`
+        },
+        jsonRecord: {
+          id: `sueli-carneiro`,
+          nome: `Aparecida Sueli Carneiro`,
+          periodo: `1950–presente`,
+          origem: `São Paulo, SP`,
+          area: `Filosofia da Educação e Direitos Humanos`,
+          conceitos_chave: [`Racismo Epistêmico`, `Dispositivo de Racialidade`, `Leis de Cotas`],
+          marco_institucional: `USP / Geledés (1988) / Doutora Honoris Causa UnB (2022)`
+        }
+      },
+      {
+        id: `sonia-guimaraes`,
+        name: `Dra. Sônia Guimarães`,
+        shortName: `Sônia Guimarães`,
+        birthYear: 1956,
+        years: `1956–presente`,
+        datesFull: `20/06/1956 – presente`,
+        origin: `São Paulo, SP (atuação acadêmica em São Carlos, Campinas e São José dos Campos)`,
+        education: `UFSCar; pós-graduação em materiais; Doutorado em Física pela Universidade de Manchester, Reino Unido (1989)`,
+        areaTag: `Física Aplicada & Semicondutores`,
+        category: `exatas`,
+        highlight: `1ª mulher negra doutora em Física no Brasil e 1ª professora negra do Instituto Tecnológico de Aeronáutica (ITA)`,
+        conceptLabel: `Semicondutores & Equidade nas Exatas`,
+        conceptText: `Pesquisadora de ligas semicondutoras epitaxiais e detectores de radiação infravermelha; alia a física de ponta ao enfrentamento da disparidade racial e de gênero na engenharia e tecnologia.`,
+        photoCredit: `Retrato editorial inspirado em registro institucional de outubro de 2025 — Acervo Wikipédia / ITA.`,
+        quote: `“Conservadorismo já não é mais capaz de nos parar.” — Sônia Guimarães, cobrando igualdade de oportunidades para mulheres na ciência e tecnologia.`,
+        narrative: `Filha de uma empregada doméstica e de um tapeceiro, Sônia ouviu ainda na infância de um professor que “física não era para garotas”. Ignorou o preconceito e tornou-se a primeira pessoa da família a entrar na universidade. Após sua formação inicial no interior paulista (UFSCar e Unicamp), concluiu em 1989 o doutorado na Universidade de Manchester estudando difusão de boro implantado em silício. Ingressou como docente no ITA e atua como mantenedora da Faculdade Zumbi dos Palmares e em iniciativas para jovens de áreas periféricas.`,
+        facts: [
+          `<strong>Linhas de pesquisa:</strong> Propriedades eletrônicas de superfícies, camadas epitaxiais, química teórica e caracterização de detectores infravermelhos.`,
+          `<strong>Diagnóstico em dados (CNPq, 2015):</strong> Denuncia que apenas 12 mil mulheres atuavam em exatas, engenharias e tecnologia frente a quase 23 mil homens.`,
+          `<strong>Reconhecimentos recentes:</strong> Prêmio Benedito Galvão (OAB-SP, 2026) pela atuação em igualdade racial e formação científica.`
+        ],
+        summaries: {
+          pt: `Física e inventora (1956–presente). Primeira mulher negra doutora em Física do Brasil (Manchester, 1989) e primeira docente negra do ITA, atua em semicondutores e inclusão nas exatas.`,
+          en: `Physicist and inventor (1956–present). First Black Brazilian woman to earn a PhD in Physics (Manchester, 1989) and first Black woman professor at ITA, working on semiconductors and STEM inclusion.`,
+          es: `Física e inventora (1956–presente). Primera mujer negra doctora en Física de Brasil (Manchester, 1989) y primera profesora negra del ITA, investiga semiconductores e inclusión en ciencias exactas.`
+        },
+        jsonRecord: {
+          id: `sonia-guimaraes`,
+          nome: `Sonia Guimarães`,
+          periodo: `1956–presente`,
+          origem: `São Paulo, SP`,
+          area: `Física Aplicada, Materiais e Semicondutores`,
+          conceitos_chave: [`Ligas semicondutoras`, `Detectores infravermelhos`, `Inclusão em STEM`],
+          marco_institucional: `UFSCar / Universidade de Manchester (1989) / ITA`
+        }
+      },
+      {
+        id: `joana-felix`,
+        name: `Dra. Joana D'Arc Félix de Souza`,
+        shortName: `Joana D'Arc Félix`,
+        birthYear: 1963,
+        years: `1963–presente`,
+        datesFull: `22/10/1963 – presente`,
+        origin: `Franca, SP`,
+        education: `Graduação, Mestrado e Doutorado em Química pela Unicamp; pós-doutorado em Harvard`,
+        areaTag: `Química & Sustentabilidade`,
+        category: `exatas`,
+        highlight: `Desenvolveu pele sintética humana e próteses ósseas ecológicas reaproveitando resíduos industriais de curtume`,
+        conceptLabel: `Química Regenerativa & Economia Circular`,
+        conceptText: `Transformou o lixo poluente da indústria do couro em colágeno purificado para produzir pele sintética usada em tratamentos de queimaduras graves e treinamento cirúrgico.`,
+        photoCredit: `Retrato editorial inspirado em registro oficial da Assembleia Legislativa de SP (ALESP, 2018) — Wikimedia Commons.`,
+        quote: `De folhas de jornais velhos usadas para estudar em Franca à síntese de biomateriais premiados internacionalmente.`,
+        narrative: `Nascida em uma família de poucos recursos em Franca — polo calçadista do interior paulista —, filha de empregada doméstica e curtidor de couro, Joana usava jornais antigos da casa para estudar. Entrou na Unicamp aos 19 anos, onde concluiu toda a formação até o doutorado em Química, seguindo depois para estágio de pós-doutorado em Harvard. Voltando o olhar científico para a realidade industrial de sua cidade natal, encontrou solução médica sustentável para um dos resíduos mais poluentes da região.`,
+        facts: [
+          `<strong>Inovação biomédica:</strong> Extração de colágeno de aparas de couro para criação de pele sintética humana aplicável a pacientes com queimaduras severas.`,
+          `<strong>Sustentabilidade aplicada:</strong> Desenvolvimento de próteses ósseas ecológicas e redução de passivos ambientais industriais.`,
+          `<strong>Impacto educacional:</strong> Referência nacional na aproximação entre pesquisa química de ponta e estudantes de escolas públicas e técnicas.`
+        ],
+        summaries: {
+          pt: `Química e professora (1963–presente). Formada pela Unicamp com pós-doutorado em Harvard, transformou resíduos de curtume em pele sintética humana e biomateriais ecológicos.`,
+          en: `Chemist and educator (1963–present). Trained at Unicamp with postdoctoral research at Harvard, she turned tannery leather waste into synthetic human skin for burn victims and sustainable biomaterials.`,
+          es: `Química y profesora (1963–presente). Formada en la Unicamp con posdoctorado en Harvard, transformó residuos de curtiembre en piel sintética humana y biomateriales sostenibles.`
+        },
+        jsonRecord: {
+          id: `joana-felix`,
+          nome: `Joana D'Arc Félix de Souza`,
+          periodo: `1963–presente`,
+          origem: `Franca, SP`,
+          area: `Química de Materiais e Medicina Regenerativa`,
+          conceitos_chave: [`Pele sintética de colágeno`, `Reaproveitamento de curtume`, `Próteses ecológicas`],
+          marco_institucional: `Unicamp / Pós-doutorado Harvard`
+        }
+      },
+      {
+        id: `jaqueline-goes`,
+        name: `Dra. Jaqueline Goes de Jesus`,
+        shortName: `Jaqueline Goes`,
+        birthYear: 1989,
+        years: `1989–presente`,
+        datesFull: `19/10/1989 – presente`,
+        origin: `Salvador, BA`,
+        education: `Escola Bahiana de Medicina e Saúde Pública; Mestrado em Biotecnologia (UFBA); Doutorado em Patologia Humana; pesquisadora na USP`,
+        areaTag: `Biomedicina & Genômica`,
+        category: `exatas`,
+        highlight: `Coordenou a equipe que sequenciou o genoma do vírus SARS-CoV-2 em 48 horas após o 1º caso no Brasil (2020)`,
+        conceptLabel: `Vigilância Genômica & Diversidade Científica`,
+        conceptText: `Especialista em rastreamento genético em tempo real de arbovírus (Zika, Dengue, Chikungunya) e coronavírus; demonstra como a falta de diversidade gera falhas técnicas em dispositivos médicos.`,
+        photoCredit: `Retrato editorial inspirado em registro da Cerimônia do Prêmio “Mulheres na Ciência” (2022).`,
+        quote: `“A ausência de recortes raciais na ciência produz falhas técnicas em dispositivos médicos e estudos epidemiológicos.” — Síntese de palestra na Unicamp (2022).`,
+        narrative: `Natural de Salvador, Jaqueline decidiu ainda na adolescência seguir a biomedicina, começando na iniciação científica com pesquisas sobre o vírus HIV. Integrou a equipe internacional que sequenciou o genoma do vírus Zika e ganhou destaque mundial em fevereiro de 2020 ao liderar, ao lado de Ester Sabino, o sequenciamento do novo coronavírus em tempo recorde no Instituto de Medicina Tropical da USP — permitindo identificar mutações e rastrear rotas de transmissão na América Latina.`,
+        facts: [
+          `<strong>Premiações científicas:</strong> Prêmio CAPES de Tese em Medicina II (2020), Comenda Zilda Arns (2022), Prêmio Amélia Império Hamburger (2022) e L'Oréal–UNESCO–ABC (2023).`,
+          `<strong>Vigilância transatlântica:</strong> Premiada em 2023 por pesquisa sobre transporte internacional de patógenos na rota aérea entre Angola e Brasil.`,
+          `<strong>Representatividade juvenil:</strong> Homenageada como a personagem Milena no projeto Donas da Rua (Maurício de Sousa / ONU Mulheres) e na linha científica da Mattel (2021).`
+        ],
+        summaries: {
+          pt: `Biomédica e pesquisadora (1989–presente). Coordenou o sequenciamento do genoma do SARS-CoV-2 em 48 horas no Brasil (2020) e pesquisa vigilância genômica de vírus tropicais.`,
+          en: `Biomedical scientist (1989–present). She led the team that sequenced the SARS-CoV-2 genome in Brazil within 48 hours in 2020 and advances real-time viral genomic surveillance.`,
+          es: `Biomédica e investigadora (1989–presente). Lideró el equipo que secuenció el genoma del SARS-CoV-2 en Brasil en 48 horas (2020) e investiga vigilancia genómica de virus tropicales.`
+        },
+        jsonRecord: {
+          id: `jaqueline-goes`,
+          nome: `Jaqueline Goes de Jesus`,
+          periodo: `1989–presente`,
+          origem: `Salvador, BA`,
+          area: `Biomedicina, Biotecnologia e Genômica`,
+          conceitos_chave: [`Sequenciamento SARS-CoV-2 (48h)`, `Vigilância de arbovírus`, `Recorte racial na saúde`],
+          marco_institucional: `EBMSP / UFBA / USP / Prêmio CAPES (2020) / UNESCO-L'Oréal (2023)`
+        }
+      }
+    ];
+
+    let activeStepIndex = 0;
+    let currentLabLang = `pt`;
+
+    function buildPortraitSvg(index) {
+      const motifs = [
+        // 0: Lélia Gonzalez - linguistic arcs + amefricanidade waves
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <path d="M10 35 Q80 12 150 35" stroke="var(--outline-variant)" stroke-width="1.2" fill="none"/>
+          <path d="M10 50 Q80 27 150 50" stroke="var(--outline-variant)" stroke-width="1.2" fill="none"/>
+          <circle cx="80" cy="84" r="46" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M35 175 C38 134 55 122 80 122 C105 122 122 134 125 175 Z" fill="var(--on-surface)"/>
+          <path d="M62 124 L80 144 L98 124" fill="none" stroke="var(--background)" stroke-width="2"/>
+          <circle cx="80" cy="82" r="24" fill="var(--on-surface)"/>
+          <path d="M53 76 C53 48 107 48 107 76 C108 62 96 54 80 54 C64 54 52 62 53 76 Z" fill="var(--primary)"/>
+          <circle cx="54" cy="92" r="4" fill="var(--primary)"/>
+          <circle cx="106" cy="92" r="4" fill="var(--primary)"/>
+          <line x1="16" y1="16" x2="48" y2="16" stroke="var(--primary)" stroke-width="2"/>
+          <text x="16" y="170" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="var(--primary)">LG · 1935</text>
+        </svg>`,
+        // 1: Beatriz Nascimento - cartographic territory & documentary frame
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <rect x="14" y="14" width="132" height="157" fill="none" stroke="var(--outline-variant)" stroke-width="1.2"/>
+          <line x1="14" y1="28" x2="146" y2="28" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="M18 120 C42 98 66 135 90 105 C110 82 130 96 144 74" fill="none" stroke="var(--secondary)" stroke-width="1.6"/>
+          <path d="M36 171 C40 132 58 120 80 120 C102 120 120 132 124 171 Z" fill="var(--on-surface)"/>
+          <circle cx="80" cy="80" r="23" fill="var(--on-surface)"/>
+          <path d="M52 74 C54 44 106 44 108 74 C103 55 57 55 52 74 Z" fill="var(--on-surface)"/>
+          <circle cx="80" cy="80" r="34" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="20" y="24" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--secondary)">ACERVO ÔRÍ · 1988</text>
+          <text x="112" y="164" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="var(--primary)">BN · 1942</text>
+        </svg>`,
+        // 2: Sueli Carneiro - architectural pillars & epistemic lens
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <line x1="22" y1="24" x2="22" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="32" y1="24" x2="32" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="128" y1="24" x2="128" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="138" y1="24" x2="138" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="14" y1="24" x2="146" y2="24" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M36 174 C40 134 57 122 80 122 C103 122 120 134 124 174 Z" fill="var(--on-surface)"/>
+          <circle cx="80" cy="81" r="24" fill="var(--on-surface)"/>
+          <path d="M54 78 C54 50 106 50 106 78 C99 63 61 63 54 78 Z" fill="var(--primary)"/>
+          <rect x="59" y="75" width="18" height="11" fill="none" stroke="var(--background)" stroke-width="1.8"/>
+          <rect x="83" y="75" width="18" height="11" fill="none" stroke="var(--background)" stroke-width="1.8"/>
+          <line x1="77" y1="80" x2="83" y2="80" stroke="var(--background)" stroke-width="1.8"/>
+          <text x="44" y="18" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary)">GELEDÉS · USP</text>
+        </svg>`,
+        // 3: Sonia Guimaraes - silicon crystal lattice & infrared waves
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <g stroke="var(--outline-variant)" stroke-width="1">
+            <line x1="20" y1="25" x2="140" y2="25"/>
+            <line x1="20" y1="50" x2="140" y2="50"/>
+            <line x1="20" y1="75" x2="140" y2="75"/>
+            <line x1="20" y1="100" x2="140" y2="100"/>
+            <line x1="40" y1="15" x2="40" y2="120"/>
+            <line x1="80" y1="15" x2="80" y2="120"/>
+            <line x1="120" y1="15" x2="120" y2="120"/>
+          </g>
+          <circle cx="40" cy="50" r="3" fill="var(--primary)"/>
+          <circle cx="120" cy="50" r="3" fill="var(--secondary)"/>
+          <circle cx="120" cy="75" r="3" fill="var(--primary)"/>
+          <path d="M35 174 C39 133 56 121 80 121 C104 121 121 133 125 174 Z" fill="var(--on-surface)"/>
+          <circle cx="80" cy="80" r="23" fill="var(--on-surface)"/>
+          <path d="M52 75 C53 45 107 45 108 75 C98 58 62 58 52 75 Z" fill="var(--on-surface)"/>
+          <path d="M18 142 Q35 130 50 142" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <path d="M110 142 Q125 130 142 142" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <text x="16" y="168" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary)">SG · PhD FÍSICA</text>
+        </svg>`,
+        // 4: Joana D'Arc Felix - molecular hexagon & cellular tissue grid
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <polygon points="34,26 48,34 48,50 34,58 20,50 20,34" fill="none" stroke="var(--secondary)" stroke-width="1.6"/>
+          <polygon points="126,26 140,34 140,50 126,58 112,50 112,34" fill="none" stroke="var(--primary)" stroke-width="1.6"/>
+          <line x1="48" y1="42" x2="112" y2="42" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M36 174 C40 134 56 122 80 122 C104 122 120 134 124 174 Z" fill="var(--on-surface)"/>
+          <path d="M64 124 L64 174 M96 124 L96 174" stroke="var(--background)" stroke-width="1.4"/>
+          <circle cx="80" cy="80" r="23" fill="var(--on-surface)"/>
+          <path d="M54 78 C54 48 106 48 106 78 C102 58 58 58 54 78 Z" fill="var(--primary)"/>
+          <text x="18" y="168" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary)">JF · QUÍMICA</text>
+        </svg>`,
+        // 5: Jaqueline Goes - genomic double helix & 48h sequencing arc
+        `<svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="185" fill="var(--surface-container-low)"/>
+          <path d="M22 22 C36 38 12 54 26 70 C40 86 16 102 30 118" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <path d="M32 22 C18 38 42 54 28 70 C14 86 38 102 24 118" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+          <path d="M128 24 A 18 18 0 1 1 118 52" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <text x="119" y="45" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary)">48h</text>
+          <path d="M36 174 C40 134 57 122 80 122 C103 122 120 134 124 174 Z" fill="var(--on-surface)"/>
+          <path d="M62 124 L80 154 L98 124" fill="var(--surface-container-high)"/>
+          <circle cx="80" cy="80" r="23" fill="var(--on-surface)"/>
+          <path d="M53 74 C53 44 107 44 107 74 C100 58 60 58 53 74 Z" fill="var(--on-surface)"/>
+          <text x="100" y="168" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="var(--primary)">JG · GENÔMICA</text>
+        </svg>`
+      ];
+      return motifs[index] || motifs[0];
+    }
+
+    function buildTimelineAxisSvg() {
+      const svg = document.getElementById(`timeline-axis-svg`);
+      if (!svg) return;
+      const ys = [36, 102, 168, 234, 300, 366];
+      let html = `
+        <line x1="22" y1="24" x2="22" y2="394" stroke="var(--outline-variant)" stroke-width="2"/>
+        <line id="axis-progress-line" x1="22" y1="24" x2="22" y2="36" stroke="var(--primary)" stroke-width="3"/>
+      `;
+      SCIENTISTS.forEach((s, i) => {
+        const y = ys[i];
+        html += `
+          <g class="axis-node" data-idx="${i}" style="cursor:pointer;" onclick="jumpToScientist(${i})">
+            <rect id="axis-dot-${i}" x="16" y="${y - 6}" width="12" height="12" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+            <text id="axis-text-${i}" x="36" y="${y + 4}" font-family="Bitter, serif" font-size="13" font-weight="700" fill="var(--on-surface-variant)">${s.birthYear}</text>
+          </g>
+        `;
+      });
+      html += `
+        <line x1="16" y1="394" x2="28" y2="394" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="36" y="398" font-family="Source Sans 3, sans-serif" font-size="10.5" font-weight="700" fill="var(--secondary)">2026</text>
+      `;
+      svg.innerHTML = html;
+    }
+
+    function renderGraphic(index) {
+      const s = SCIENTISTS[index];
+      if (!s) return;
+      activeStepIndex = index;
+
+      const areaTag = document.getElementById(`panel-area-tag`);
+      const yearEl = document.getElementById(`panel-year`);
+      const nameEl = document.getElementById(`panel-name`);
+      const originEl = document.getElementById(`panel-origin`);
+      const eduEl = document.getElementById(`panel-education`);
+      const highEl = document.getElementById(`panel-highlight`);
+      const cLabelEl = document.getElementById(`panel-concept-label`);
+      const cTextEl = document.getElementById(`panel-concept-text`);
+      const photoCreditEl = document.getElementById(`panel-photo-credit`);
+      const portraitSlot = document.getElementById(`portrait-svg-slot`);
+
+      if (areaTag) areaTag.textContent = s.areaTag;
+      if (yearEl) yearEl.textContent = s.years;
+      if (nameEl) nameEl.textContent = s.name;
+      if (originEl) originEl.textContent = s.origin;
+      if (eduEl) eduEl.textContent = s.education;
+      if (highEl) highEl.textContent = s.highlight;
+      if (cLabelEl) cLabelEl.textContent = s.conceptLabel;
+      if (cTextEl) cTextEl.textContent = s.conceptText;
+      if (photoCreditEl) photoCreditEl.textContent = s.photoCredit;
+      if (portraitSlot) portraitSlot.innerHTML = buildPortraitSvg(index);
+
+      const ys = [36, 102, 168, 234, 300, 366];
+      const progLine = document.getElementById(`axis-progress-line`);
+      if (progLine) progLine.setAttribute(`y2`, String(ys[index]));
+
+      SCIENTISTS.forEach((_, i) => {
+        const dot = document.getElementById(`axis-dot-${i}`);
+        const txt = document.getElementById(`axis-text-${i}`);
+        if (dot) {
+          if (i === index) {
+            dot.setAttribute(`fill`, `var(--primary)`);
+            dot.setAttribute(`stroke`, `var(--primary)`);
+          } else if (i < index) {
+            dot.setAttribute(`fill`, `var(--on-surface)`);
+            dot.setAttribute(`stroke`, `var(--on-surface)`);
+          } else {
+            dot.setAttribute(`fill`, `var(--background)`);
+            dot.setAttribute(`stroke`, `var(--outline)`);
+          }
+        }
+        if (txt) {
+          txt.setAttribute(`fill`, i === index ? `var(--primary)` : `var(--on-surface-variant)`);
+        }
+      });
+
+      const jumpBtns = document.querySelectorAll(`.jump-btn`);
+      jumpBtns.forEach((btn, idx) => {
+        btn.classList.toggle(`is-active`, idx === index);
+      });
+    }
+
+    function renderSteps() {
+      const stepsEl = document.getElementById(`steps`);
+      if (!stepsEl) return;
+      let html = ``;
+      SCIENTISTS.forEach((s, i) => {
+        const factsHtml = s.facts.map(f => `<li>${f}</li>`).join(``);
+        html += `
+          <div class="step" id="step-${i}" data-step="${i}">
+            <article class="step-article">
+              <div class="step-meta-row">
+                <span class="step-index">Marco ${i + 1} de ${SCIENTISTS.length} · ${s.datesFull}</span>
+                <span class="tag">${s.areaTag}</span>
+              </div>
+              <h3>${s.name}</h3>
+              <p>${s.narrative}</p>
+              <blockquote class="step-quote">${s.quote}</blockquote>
+              <ul class="step-facts">${factsHtml}</ul>
+            </article>
+          </div>
+        `;
+      });
+      stepsEl.innerHTML = html;
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      nodes.forEach(n => n.classList.remove(`is-active`));
+      if (nodes[i]) nodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    function jumpToScientist(index) {
+      activateStep(index);
+      const target = document.getElementById(`step-${index}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function renderCnpqChart() {
+      const svg = document.getElementById(`cnpq-chart-svg`);
+      if (!svg) return;
+      svg.innerHTML = `
+        <text x="0" y="18" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">PESQUISADORES EM TECNOLOGIA, ENGENHARIA E EXATAS (CNPq, 2015)</text>
+        <line x1="0" y1="28" x2="560" y2="28" stroke="var(--outline-variant)" stroke-width="1"/>
+
+        <text x="0" y="58" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Homens</text>
+        <rect x="115" y="42" width="325" height="24" fill="var(--data-context)"/>
+        <text x="448" y="59" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-surface)">~23.000</text>
+
+        <text x="0" y="100" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">Mulheres</text>
+        <rect x="115" y="84" width="170" height="24" fill="var(--data-1)"/>
+        <text x="293" y="101" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--primary)">12.000</text>
+
+        <line x1="115" y1="34" x2="115" y2="118" stroke="var(--on-surface)" stroke-width="1"/>
+
+        <text x="0" y="160" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="var(--on-surface-variant)">PROPORÇÃO DE MULHERES NEGRAS ENTRE AS PESQUISADORAS NO BRASIL</text>
+        <line x1="0" y1="170" x2="560" y2="170" stroke="var(--outline-variant)" stroke-width="1"/>
+
+        <rect x="0" y="184" width="145.6" height="30" fill="var(--data-2)"/>
+        <rect x="145.6" y="184" width="414.4" height="30" fill="var(--surface-container)"/>
+        <text x="8" y="204" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--on-primary)">26%</text>
+        <text x="158" y="204" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600" fill="var(--on-surface-variant)">Demais pesquisadoras (74%)</text>
+        <text x="0" y="236" font-family="Source Serif 4, serif" font-style="italic" font-size="12.5" fill="var(--on-surface-variant)">A sub-representação motivou iniciativas de inclusão e ações afirmativas nas universidades públicas.</text>
+      `;
+    }
+
+    function renderMatrix(filterType) {
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+      const list = filterType === `all`
+        ? SCIENTISTS
+        : SCIENTISTS.filter(s => s.category === filterType);
+
+      tbody.innerHTML = list.map((s) => {
+        const realIndex = SCIENTISTS.findIndex(item => item.id === s.id);
+        return `
+          <tr>
+            <td><strong>${s.name}</strong><br><span style="color:var(--on-surface-variant); font-size:0.86rem;">${s.origin}</span></td>
+            <td style="white-space:nowrap; font-variant-numeric: lining-nums tabular-nums;">${s.years}</td>
+            <td><span class="tag">${s.areaTag}</span></td>
+            <td><strong>${s.conceptLabel}:</strong> ${s.conceptText}</td>
+            <td style="font-size:0.88rem; color:var(--on-surface-variant);">${s.photoCredit}</td>
+            <td class="num-col"><button type="button" class="row-action-btn" onclick="jumpToScientist(${realIndex})">Ver marco</button></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterMatrix(filterType, btn) {
+      const buttons = document.querySelectorAll(`.filter-row .btn-secondary`);
+      buttons.forEach(b => b.setAttribute(`aria-pressed`, `false`));
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+      renderMatrix(filterType);
+    }
+
+    function setLabLang(lang, btn) {
+      currentLabLang = lang;
+      const btns = document.querySelectorAll(`.lang-tabs .btn-secondary`);
+      btns.forEach(b => b.setAttribute(`aria-pressed`, `false`));
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+      updateTechLab();
+    }
+
+    function updateTechLab() {
+      const select = document.getElementById(`scientist-select`);
+      if (!select) return;
+      const idx = parseInt(select.value, 10) || 0;
+      const s = SCIENTISTS[idx];
+      if (!s) return;
+
+      const badge = document.getElementById(`lab-lang-badge`);
+      const summary = document.getElementById(`lab-summary-text`);
+      const jsonCode = document.getElementById(`lab-json-code`);
+
+      const langLabels = {
+        pt: `Síntese em Português`,
+        en: `Summary in English`,
+        es: `Síntesis en Español`
+      };
+
+      if (badge) badge.textContent = langLabels[currentLabLang] || langLabels.pt;
+      if (summary) summary.textContent = s.summaries[currentLabLang] || s.summaries.pt;
+      if (jsonCode) jsonCode.textContent = JSON.stringify(s.jsonRecord, null, 2);
+    }
+
+    function toggleAudit(index, btn) {
+      const verdict = document.getElementById(`audit-verdict-${index}`);
+      if (!verdict || !btn) return;
+      const isOpen = verdict.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Ocultar checagem` : `Auditar com fontes`;
+    }
+
+    (function init() {
+      buildTimelineAxisSvg();
+      renderSteps();
+      renderCnpqChart();
+      renderMatrix(`all`);
+      updateTechLab();
+      activateStep(0);
+
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      if (window.scrollama && nodes.length) {
+        const sc = window.scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(({ index }) => {
+          activateStep(index);
+        });
+        window.addEventListener(`resize`, sc.resize);
+      } else if (nodes.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              activateStep(parseInt(e.target.dataset.step, 10) || 0);
+            }
+          });
+        }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+        nodes.forEach(n => io.observe(n));
+      }
+    })();
+  </script>
+</body>
+
+</html>
